@@ -24,6 +24,7 @@ export const auth = betterAuth({
   appName: 'Karni',
   baseURL: appUrl(),
   secret: process.env.BETTER_AUTH_SECRET,
+  trustedOrigins: [appUrl(), ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []), ...(process.env.VERCEL_BRANCH_URL ? [`https://${process.env.VERCEL_BRANCH_URL}`] : [])],
   database: drizzleAdapter(db, { provider: 'pg', schema: { user, session, account, verification, rateLimit } }),
 
   user: {
